@@ -25,7 +25,7 @@ class KAN_Conv2d(nn.Module):
                  chunk_pixels: int = 8192, *, grid_size: int = 8,
                  spline_degree: int = 3, grid_range=(-1.0, 1.0),
                  projector_chunk_size: int = 256,
-                 projector_type: str = 'spline'):
+                 projector_type: str = 'spline', basis_backend: str = 'original'):
         super().__init__()
         self.kernel_size = _pair(kernel_size)
         self.stride = _pair(stride)
@@ -41,12 +41,16 @@ class KAN_Conv2d(nn.Module):
         self.out_channels = out_channels
         self.chunk_pixels = int(chunk_pixels)
         self.projector_type = projector_type
+        if basis_backend not in ("original", "optimized"):
+            raise ValueError("basis_backend debe ser original u optimized")
+        self.basis_backend = basis_backend
         in_features = in_channels * self.kernel_size[0] * self.kernel_size[1]
         if projector_type == 'spline':
             self.KAN_NM = KANSplineProjector(
                 in_features, out_channels, grid_size=grid_size,
                 spline_degree=spline_degree, grid_range=grid_range,
-                bias=bias, chunk_size=projector_chunk_size)
+                bias=bias, chunk_size=projector_chunk_size,
+                basis_backend=basis_backend)
         elif projector_type == 'linear':
             self.KAN_NM = _KANProjector(in_features, out_channels, bias=bias)
         else:

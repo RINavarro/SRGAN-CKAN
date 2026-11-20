@@ -16,6 +16,8 @@ import torch
 from torch import nn
 
 from KAN.BSplineBasis import BSplineBasis
+from KAN.BSplineBasisOptimized import BSplineBasisOptimized
+from torch.profiler import record_function
 
 
 class KANSplineProjector(nn.Module):
@@ -35,15 +37,20 @@ class KANSplineProjector(nn.Module):
     def __init__(self, in_features: int, out_features: int,
                  grid_size: int = 8, spline_degree: int = 3,
                  grid_range: tuple[float, float] = (-1.0, 1.0),
-                 bias: bool = True, chunk_size: int = 1024):
+                 bias: bool = True, chunk_size: int = 1024,
+                 basis_backend: str = "original"):
         super().__init__()
         if in_features < 1 or out_features < 1 or chunk_size < 1:
             raise ValueError('in_features, out_features y chunk_size deben ser positivos')
         self.in_features = int(in_features)
         self.out_features = int(out_features)
         self.chunk_size = int(chunk_size)
-        self.basis = BSplineBasis(grid_size=grid_size, degree=spline_degree,
-                                 grid_range=grid_range)
+        if basis_backend not in ("original", "optimized"):
+            raise ValueError("basis_backend debe ser original u optimized")
+        self.basis_backend = basis_backend
+        basis_cls = BSplineBasis if basis_backend == "original" else BSplineBasisOptimized
+        self.basis = basis_cls(grid_size=grid_size, degree=spline_degree,
+                               grid_range=grid_range)
         self.base_activation = nn.SiLU()
         self.base_linear = nn.Linear(in_features, out_features, bias=bias)
 
@@ -62,21 +69,40 @@ class KANSplineProjector(nn.Module):
                         std=0.1 / math.sqrt(self.in_features))
 
     def _forward_matrix(self, x: torch.Tensor) -> torch.Tensor:
-        """x: (M,I). Acumula la salida por fragmentos sin materializar (M,I,N)."""
+        """x: (M,I). Acumula la salida por fragmentos."""
+
         outputs = []
+
         for block in x.split(self.chunk_size, dim=0):
-            # La evaluación Cox-de Boor se realiza en FP32/FP64.
-            bases = self.basis(block)  # (m,I,N)
-            # Fuera de autocast para acumular la rama spline con precisión
-            # de cálculo explícita; no altera el dtype del parámetro.
-            with torch.autocast(device_type=block.device.type, enabled=False):
-                spline = torch.einsum(
-                    'min,oin->mo', bases,
-                    self.spline_weight.to(dtype=bases.dtype)
+            # -------------------------------------------------
+            # Evaluación de bases B-spline
+            # -------------------------------------------------
+            bases = self.basis(block)
+
+            # -------------------------------------------------
+            # Proyección funcional CKAN
+            # -------------------------------------------------
+            with record_function("SPLINE_PROJECTION"):
+                with torch.autocast(
+                        device_type=block.device.type,
+                        enabled=False
+                ):
+                    spline = torch.einsum(
+                        'min,oin->mo',
+                        bases,
+                        self.spline_weight.to(dtype=bases.dtype)
+                    )
+
+            # -------------------------------------------------
+            # Proyección lineal convencional
+            # -------------------------------------------------
+            with record_function("BASE_PROJECTION"):
+                base = self.base_linear(
+                    self.base_activation(block)
                 )
-            base = self.base_linear(self.base_activation(block))
-            # La salida mantiene la promoción de tipos normal de PyTorch.
+
             outputs.append(base + spline)
+
         return torch.cat(outputs, dim=0)
 
     def forward(self, x: torch.Tensor, update_grid: bool = False) -> torch.Tensor:

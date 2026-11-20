@@ -1,8 +1,10 @@
 """Generador SRGAN-CKAN con perfil de grados por bloque residual."""
 import math
+import torch
 from collections.abc import Sequence
 
 from torch import nn
+from torch.utils.checkpoint import checkpoint
 from torch.utils.checkpoint import checkpoint_sequential
 
 from models.ResidualBlock import ResidualBlock
@@ -23,7 +25,8 @@ class Generator(nn.Module):
                  post_activation: bool = True, spline_degrees=None,
                  external_spline_degree: int = 3, grid_size: int = 8,
                  projector_type: str = 'spline', chunk_pixels: int = 8192,
-                 projector_chunk_size: int = 256):
+                 projector_chunk_size: int = 256, checkpoint_final: bool = False,
+                 basis_backend: str = 'original'):
         super().__init__()
         if scale_factor not in (2, 4, 8):
             raise ValueError('scale_factor debe ser 2, 4 u 8')
@@ -47,13 +50,16 @@ class Generator(nn.Module):
         self.spline_degrees = profile
         self.external_spline_degree = external_spline_degree
         self.projector_type = projector_type
+        self.basis_backend = basis_backend
+        self.checkpoint_final = bool(checkpoint_final)
 
         def conv(cin, cout, kernel, padding, degree):
             return nn.KAN_Conv2d(
                 cin, cout, kernel_size=kernel, padding=padding,
                 grid_size=grid_size, spline_degree=degree,
                 projector_type=projector_type, chunk_pixels=chunk_pixels,
-                projector_chunk_size=projector_chunk_size)
+                projector_chunk_size=projector_chunk_size,
+                basis_backend=basis_backend)
 
         def norm_layer(kind, c):
             if kind == 'bn':
@@ -69,7 +75,8 @@ class Generator(nn.Module):
             ResidualBlock(64, norm=norm, post_activation=post_activation,
                           spline_degree=d, grid_size=grid_size,
                           projector_type=projector_type, chunk_pixels=chunk_pixels,
-                          projector_chunk_size=projector_chunk_size)
+                          projector_chunk_size=projector_chunk_size,
+                basis_backend=basis_backend)
             for d in profile
         ])
         self.post_res = nn.Sequential(conv(64, 64, 3, 1, external_spline_degree),
@@ -105,4 +112,8 @@ class Generator(nn.Module):
         x = checkpoint_sequential(self.res_blocks, segments=segments,
                                   input=initial, use_reentrant=False)
         x = self.post_res(x) + initial
-        return self.final(self.upsample(x))
+        x = self.upsample(x)
+        if self.checkpoint_final and self.training and torch.is_grad_enabled():
+            x = checkpoint(self.final[0], x, use_reentrant=False)
+            return self.final[1](x)
+        return self.final(x)

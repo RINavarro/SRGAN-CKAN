@@ -11,7 +11,7 @@ phi_d(x) = sum_i c_i B_{i,d}(x). Esos pertenecen al proyector CKAN.
 
 import torch
 from torch import nn
-
+from torch.profiler import record_function
 
 class BSplineBasis(nn.Module):
     """Evalúa B_{i,d}(x) mediante la recurrencia de Cox-de Boor.
@@ -55,6 +55,10 @@ class BSplineBasis(nn.Module):
         self.register_buffer("knots", knots)
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
+        with record_function("BSPLINE_BASIS"):
+            return self._evaluate_basis(x)
+
+    def _evaluate_basis(self, x: torch.Tensor) -> torch.Tensor:
         if not x.is_floating_point():
             raise TypeError("x debe ser un tensor de punto flotante")
 
