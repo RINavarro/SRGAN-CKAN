@@ -44,3 +44,16 @@ mlflow.db
 # SQLite auxiliary files
 *.db-shm
 *.db-wal
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Experimental artifacts
+benchmark_results/**/*.png
+benchmark_results/**/*.jpg
+benchmark_results/**/*.jpeg
+benchmark_results/**/*.webp
+benchmark_results/**/trace.json
+benchmark_results/**/checkpoints/

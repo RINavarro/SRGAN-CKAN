@@ -1,0 +1,25 @@
+{
+  "stage": "11.3E",
+  "backend": "optimized",
+  "precision": "autocast_bf16",
+  "optimizer": "Adam",
+  "config": {
+    "blocks": 3,
+    "input_size": 16,
+    "warmup": 5,
+    "steps": 10,
+    "seed": 123
+  },
+  "environment": {
+    "torch": "2.8.0.dev20250603+cu126",
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+  },
+  "memory": {
+    "peak_allocated_bytes": 2469767680,
+    "peak_reserved_bytes": 2915041280,
+    "peak_allocated_gib": 2.3001503944396973,
+    "peak_reserved_gib": 2.71484375
+  },
+  "loss_first": 0.19756194949150085,
+  "loss_last": 0.16414618492126465
+}

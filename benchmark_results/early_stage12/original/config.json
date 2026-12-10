@@ -1,0 +1,23 @@
+{
+  "backend": "original",
+  "torch": "2.8.0.dev20250603+cu126",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "steps": 100,
+  "seed": 123,
+  "blocks": 3,
+  "scale": 2,
+  "hr_size": 32,
+  "lr": 0.0001,
+  "image_paths": [
+    "datasets/DIV2K/train_HR/0001.png",
+    "datasets/DIV2K/train_HR/0002.png",
+    "datasets/DIV2K/train_HR/0003.png",
+    "datasets/DIV2K/train_HR/0004.png",
+    "datasets/DIV2K/train_HR/0005.png",
+    "datasets/DIV2K/train_HR/0006.png",
+    "datasets/DIV2K/train_HR/0007.png",
+    "datasets/DIV2K/train_HR/0008.png"
+  ],
+  "loss": "MSE",
+  "precision": "autocast_bf16"
+}

@@ -1,0 +1,27 @@
+{
+  "backend": "optimized",
+  "blocks": 2,
+  "scale": 4,
+  "hr_size": 64,
+  "lr": 0.0001,
+  "seed": 123,
+  "train_paths": [
+    "/home/roberto_navarro/Workspace/SRGAN-CKAN/dataset/train/hr/0001.png",
+    "/home/roberto_navarro/Workspace/SRGAN-CKAN/dataset/train/hr/0002.png",
+    "/home/roberto_navarro/Workspace/SRGAN-CKAN/dataset/train/hr/0003.png",
+    "/home/roberto_navarro/Workspace/SRGAN-CKAN/dataset/train/hr/0004.png",
+    "/home/roberto_navarro/Workspace/SRGAN-CKAN/dataset/train/hr/0005.png",
+    "/home/roberto_navarro/Workspace/SRGAN-CKAN/dataset/train/hr/0006.png",
+    "/home/roberto_navarro/Workspace/SRGAN-CKAN/dataset/train/hr/0007.png",
+    "/home/roberto_navarro/Workspace/SRGAN-CKAN/dataset/train/hr/0008.png"
+  ],
+  "val_paths": [
+    "/home/roberto_navarro/Workspace/SRGAN-CKAN/dataset/validation/hr/0001.png",
+    "/home/roberto_navarro/Workspace/SRGAN-CKAN/dataset/validation/hr/0002.png"
+  ],
+  "precision": "autocast_bf16",
+  "loss": "MSE",
+  "batch_size": 1,
+  "torch": "2.8.0.dev20250603+cu126",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+}

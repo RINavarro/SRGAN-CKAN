@@ -1,0 +1,1262 @@
+{
+  "initial": {
+    "missing_in_original": [],
+    "missing_in_optimized": [],
+    "incompatible": [],
+    "nonfinite": [],
+    "tensors": [
+      {
+        "key": "final.0.KAN_NM.base_linear.bias",
+        "shape": [
+          3
+        ],
+        "dtype": "torch.float32",
+        "numel": 3,
+        "exact_equal": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "relative_l2": 0.0
+      },
+      {
+        "key": "final.0.KAN_NM.base_linear.weight",
+        "shape": [
+          3,
+          5184
+        ],
+        "dtype": "torch.float32",
+        "numel": 15552,
+        "exact_equal": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "relative_l2": 0.0
+      },
+      {
+        "key": "final.0.KAN_NM.basis.knots",
+        "shape": [
+          15
+        ],
+        "dtype": "torch.float64",
+        "numel": 15,
+        "exact_equal": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "relative_l2": 0.0
+      },
+      {
+        "key": "final.0.KAN_NM.spline_weight",
+        "shape": [
+          3,
+          5184,
+          11
+        ],
+        "dtype": "torch.float32",
+        "numel": 171072,
+        "exact_equal": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "relative_l2": 0.0
+      },
+      {
+        "key": "initial.0.KAN_NM.base_linear.bias",
+        "shape": [
+          64
+        ],
+        "dtype": "torch.float32",
+        "numel": 64,
+        "exact_equal": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "relative_l2": 0.0
+      },
+      {
+        "key": "initial.0.KAN_NM.base_linear.weight",
+        "shape": [
+          64,
+          243
+        ],
+        "dtype": "torch.float32",
+        "numel": 15552,
+        "exact_equal": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "relative_l2": 0.0
+      },
+      {
+        "key": "initial.0.KAN_NM.basis.knots",
+        "shape": [
+          15
+        ],
+        "dtype": "torch.float64",
+        "numel": 15,
+        "exact_equal": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "relative_l2": 0.0
+      },
+      {
+        "key": "initial.0.KAN_NM.spline_weight",
+        "shape": [
+          64,
+          243,
+          11
+        ],
+        "dtype": "torch.float32",
+        "numel": 171072,
+        "exact_equal": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "relative_l2": 0.0
+      },
+      {
+        "key": "initial.1.weight",
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "numel": 1,
+        "exact_equal": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "relative_l2": 0.0
+      },
+      {
+        "key": "post_res.0.KAN_NM.base_linear.bias",
+        "shape": [
+          64
+        ],
+        "dtype": "torch.float32",
+        "numel": 64,
+        "exact_equal": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "relative_l2": 0.0
+      },
+      {
+        "key": "post_res.0.KAN_NM.base_linear.weight",
+        "shape": [
+          64,
+          576
+        ],
+        "dtype": "torch.float32",
+        "numel": 36864,
+        "exact_equal": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "relative_l2": 0.0
+      },
+      {
+        "key": "post_res.0.KAN_NM.basis.knots",
+        "shape": [
+          15
+        ],
+        "dtype": "torch.float64",
+        "numel": 15,
+        "exact_equal": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "relative_l2": 0.0
+      },
+      {
+        "key": "post_res.0.KAN_NM.spline_weight",
+        "shape": [
+          64,
+          576,
+          11
+        ],
+        "dtype": "torch.float32",
+        "numel": 405504,
+        "exact_equal": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "relative_l2": 0.0
+      },
+      {
+        "key": "res_blocks.0.block.0.KAN_NM.base_linear.bias",
+        "shape": [
+          64
+        ],
+        "dtype": "torch.float32",
+        "numel": 64,
+        "exact_equal": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "relative_l2": 0.0
+      },
+      {
+        "key": "res_blocks.0.block.0.KAN_NM.base_linear.weight",
+        "shape": [
+          64,
+          576
+        ],
+        "dtype": "torch.float32",
+        "numel": 36864,
+        "exact_equal": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "relative_l2": 0.0
+      },
+      {
+        "key": "res_blocks.0.block.0.KAN_NM.basis.knots",
+        "shape": [
+          15
+        ],
+        "dtype": "torch.float64",
+        "numel": 15,
+        "exact_equal": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "relative_l2": 0.0
+      },
+      {
+        "key": "res_blocks.0.block.0.KAN_NM.spline_weight",
+        "shape": [
+          64,
+          576,
+          11
+        ],
+        "dtype": "torch.float32",
+        "numel": 405504,
+        "exact_equal": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "relative_l2": 0.0
+      },
+      {
+        "key": "res_blocks.0.block.2.weight",
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "numel": 1,
+        "exact_equal": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "relative_l2": 0.0
+      },
+      {
+        "key": "res_blocks.0.block.3.KAN_NM.base_linear.bias",
+        "shape": [
+          64
+        ],
+        "dtype": "torch.float32",
+        "numel": 64,
+        "exact_equal": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "relative_l2": 0.0
+      },
+      {
+        "key": "res_blocks.0.block.3.KAN_NM.base_linear.weight",
+        "shape": [
+          64,
+          576
+        ],
+        "dtype": "torch.float32",
+        "numel": 36864,
+        "exact_equal": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "relative_l2": 0.0
+      },
+      {
+        "key": "res_blocks.0.block.3.KAN_NM.basis.knots",
+        "shape": [
+          15
+        ],
+        "dtype": "torch.float64",
+        "numel": 15,
+        "exact_equal": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "relative_l2": 0.0
+      },
+      {
+        "key": "res_blocks.0.block.3.KAN_NM.spline_weight",
+        "shape": [
+          64,
+          576,
+          11
+        ],
+        "dtype": "torch.float32",
+        "numel": 405504,
+        "exact_equal": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "relative_l2": 0.0
+      },
+      {
+        "key": "res_blocks.0.post_act.weight",
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "numel": 1,
+        "exact_equal": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "relative_l2": 0.0
+      },
+      {
+        "key": "res_blocks.1.block.0.KAN_NM.base_linear.bias",
+        "shape": [
+          64
+        ],
+        "dtype": "torch.float32",
+        "numel": 64,
+        "exact_equal": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "relative_l2": 0.0
+      },
+      {
+        "key": "res_blocks.1.block.0.KAN_NM.base_linear.weight",
+        "shape": [
+          64,
+          576
+        ],
+        "dtype": "torch.float32",
+        "numel": 36864,
+        "exact_equal": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "relative_l2": 0.0
+      },
+      {
+        "key": "res_blocks.1.block.0.KAN_NM.basis.knots",
+        "shape": [
+          15
+        ],
+        "dtype": "torch.float64",
+        "numel": 15,
+        "exact_equal": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "relative_l2": 0.0
+      },
+      {
+        "key": "res_blocks.1.block.0.KAN_NM.spline_weight",
+        "shape": [
+          64,
+          576,
+          11
+        ],
+        "dtype": "torch.float32",
+        "numel": 405504,
+        "exact_equal": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "relative_l2": 0.0
+      },
+      {
+        "key": "res_blocks.1.block.2.weight",
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "numel": 1,
+        "exact_equal": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "relative_l2": 0.0
+      },
+      {
+        "key": "res_blocks.1.block.3.KAN_NM.base_linear.bias",
+        "shape": [
+          64
+        ],
+        "dtype": "torch.float32",
+        "numel": 64,
+        "exact_equal": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "relative_l2": 0.0
+      },
+      {
+        "key": "res_blocks.1.block.3.KAN_NM.base_linear.weight",
+        "shape": [
+          64,
+          576
+        ],
+        "dtype": "torch.float32",
+        "numel": 36864,
+        "exact_equal": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "relative_l2": 0.0
+      },
+      {
+        "key": "res_blocks.1.block.3.KAN_NM.basis.knots",
+        "shape": [
+          15
+        ],
+        "dtype": "torch.float64",
+        "numel": 15,
+        "exact_equal": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "relative_l2": 0.0
+      },
+      {
+        "key": "res_blocks.1.block.3.KAN_NM.spline_weight",
+        "shape": [
+          64,
+          576,
+          11
+        ],
+        "dtype": "torch.float32",
+        "numel": 405504,
+        "exact_equal": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "relative_l2": 0.0
+      },
+      {
+        "key": "res_blocks.1.post_act.weight",
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "numel": 1,
+        "exact_equal": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "relative_l2": 0.0
+      },
+      {
+        "key": "res_blocks.2.block.0.KAN_NM.base_linear.bias",
+        "shape": [
+          64
+        ],
+        "dtype": "torch.float32",
+        "numel": 64,
+        "exact_equal": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "relative_l2": 0.0
+      },
+      {
+        "key": "res_blocks.2.block.0.KAN_NM.base_linear.weight",
+        "shape": [
+          64,
+          576
+        ],
+        "dtype": "torch.float32",
+        "numel": 36864,
+        "exact_equal": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "relative_l2": 0.0
+      },
+      {
+        "key": "res_blocks.2.block.0.KAN_NM.basis.knots",
+        "shape": [
+          15
+        ],
+        "dtype": "torch.float64",
+        "numel": 15,
+        "exact_equal": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "relative_l2": 0.0
+      },
+      {
+        "key": "res_blocks.2.block.0.KAN_NM.spline_weight",
+        "shape": [
+          64,
+          576,
+          11
+        ],
+        "dtype": "torch.float32",
+        "numel": 405504,
+        "exact_equal": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "relative_l2": 0.0
+      },
+      {
+        "key": "res_blocks.2.block.2.weight",
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "numel": 1,
+        "exact_equal": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "relative_l2": 0.0
+      },
+      {
+        "key": "res_blocks.2.block.3.KAN_NM.base_linear.bias",
+        "shape": [
+          64
+        ],
+        "dtype": "torch.float32",
+        "numel": 64,
+        "exact_equal": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "relative_l2": 0.0
+      },
+      {
+        "key": "res_blocks.2.block.3.KAN_NM.base_linear.weight",
+        "shape": [
+          64,
+          576
+        ],
+        "dtype": "torch.float32",
+        "numel": 36864,
+        "exact_equal": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "relative_l2": 0.0
+      },
+      {
+        "key": "res_blocks.2.block.3.KAN_NM.basis.knots",
+        "shape": [
+          15
+        ],
+        "dtype": "torch.float64",
+        "numel": 15,
+        "exact_equal": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "relative_l2": 0.0
+      },
+      {
+        "key": "res_blocks.2.block.3.KAN_NM.spline_weight",
+        "shape": [
+          64,
+          576,
+          11
+        ],
+        "dtype": "torch.float32",
+        "numel": 405504,
+        "exact_equal": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "relative_l2": 0.0
+      },
+      {
+        "key": "res_blocks.2.post_act.weight",
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "numel": 1,
+        "exact_equal": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "relative_l2": 0.0
+      },
+      {
+        "key": "upsample.0.KAN_NM.base_linear.bias",
+        "shape": [
+          256
+        ],
+        "dtype": "torch.float32",
+        "numel": 256,
+        "exact_equal": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "relative_l2": 0.0
+      },
+      {
+        "key": "upsample.0.KAN_NM.base_linear.weight",
+        "shape": [
+          256,
+          576
+        ],
+        "dtype": "torch.float32",
+        "numel": 147456,
+        "exact_equal": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "relative_l2": 0.0
+      },
+      {
+        "key": "upsample.0.KAN_NM.basis.knots",
+        "shape": [
+          15
+        ],
+        "dtype": "torch.float64",
+        "numel": 15,
+        "exact_equal": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "relative_l2": 0.0
+      },
+      {
+        "key": "upsample.0.KAN_NM.spline_weight",
+        "shape": [
+          256,
+          576,
+          11
+        ],
+        "dtype": "torch.float32",
+        "numel": 1622016,
+        "exact_equal": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "relative_l2": 0.0
+      },
+      {
+        "key": "upsample.2.weight",
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "numel": 1,
+        "exact_equal": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "relative_l2": 0.0
+      }
+    ],
+    "exactly_equal": true
+  },
+  "final": {
+    "missing_in_original": [],
+    "missing_in_optimized": [],
+    "incompatible": [],
+    "nonfinite": [],
+    "tensors": [
+      {
+        "key": "final.0.KAN_NM.base_linear.bias",
+        "shape": [
+          3
+        ],
+        "dtype": "torch.float32",
+        "numel": 3,
+        "exact_equal": false,
+        "max_abs_diff": 1.3357028365135193e-05,
+        "mean_abs_diff": 9.26417609055837e-06,
+        "relative_l2": 0.0012442761098842357
+      },
+      {
+        "key": "final.0.KAN_NM.base_linear.weight",
+        "shape": [
+          3,
+          5184
+        ],
+        "dtype": "torch.float32",
+        "numel": 15552,
+        "exact_equal": false,
+        "max_abs_diff": 0.0004787363577634096,
+        "mean_abs_diff": 9.933140189749899e-05,
+        "relative_l2": 0.015928019039001814
+      },
+      {
+        "key": "final.0.KAN_NM.basis.knots",
+        "shape": [
+          15
+        ],
+        "dtype": "torch.float64",
+        "numel": 15,
+        "exact_equal": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "relative_l2": 0.0
+      },
+      {
+        "key": "final.0.KAN_NM.spline_weight",
+        "shape": [
+          3,
+          5184,
+          11
+        ],
+        "dtype": "torch.float32",
+        "numel": 171072,
+        "exact_equal": false,
+        "max_abs_diff": 0.003839569282718003,
+        "mean_abs_diff": 0.00014484481650023926,
+        "relative_l2": 0.2158854929409147
+      },
+      {
+        "key": "initial.0.KAN_NM.base_linear.bias",
+        "shape": [
+          64
+        ],
+        "dtype": "torch.float32",
+        "numel": 64,
+        "exact_equal": false,
+        "max_abs_diff": 0.001683153212070465,
+        "mean_abs_diff": 0.00032902488328545587,
+        "relative_l2": 0.012641200639936389
+      },
+      {
+        "key": "initial.0.KAN_NM.base_linear.weight",
+        "shape": [
+          64,
+          243
+        ],
+        "dtype": "torch.float32",
+        "numel": 15552,
+        "exact_equal": false,
+        "max_abs_diff": 0.0025874916464090347,
+        "mean_abs_diff": 0.00039158909523181367,
+        "relative_l2": 0.014425098708402907
+      },
+      {
+        "key": "initial.0.KAN_NM.basis.knots",
+        "shape": [
+          15
+        ],
+        "dtype": "torch.float64",
+        "numel": 15,
+        "exact_equal": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "relative_l2": 0.0
+      },
+      {
+        "key": "initial.0.KAN_NM.spline_weight",
+        "shape": [
+          64,
+          243,
+          11
+        ],
+        "dtype": "torch.float32",
+        "numel": 171072,
+        "exact_equal": false,
+        "max_abs_diff": 0.0038705551996827126,
+        "mean_abs_diff": 0.00034528691634987796,
+        "relative_l2": 0.07419825921422002
+      },
+      {
+        "key": "initial.1.weight",
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "numel": 1,
+        "exact_equal": false,
+        "max_abs_diff": 0.00012221932411193848,
+        "mean_abs_diff": 0.00012221932411193848,
+        "relative_l2": 0.00047898599330961335
+      },
+      {
+        "key": "post_res.0.KAN_NM.base_linear.bias",
+        "shape": [
+          64
+        ],
+        "dtype": "torch.float32",
+        "numel": 64,
+        "exact_equal": false,
+        "max_abs_diff": 0.0014629121869802475,
+        "mean_abs_diff": 0.0002954631504508143,
+        "relative_l2": 0.017241045014447207
+      },
+      {
+        "key": "post_res.0.KAN_NM.base_linear.weight",
+        "shape": [
+          64,
+          576
+        ],
+        "dtype": "torch.float32",
+        "numel": 36864,
+        "exact_equal": false,
+        "max_abs_diff": 0.003827182576060295,
+        "mean_abs_diff": 0.0003541117717491699,
+        "relative_l2": 0.021911087584346456
+      },
+      {
+        "key": "post_res.0.KAN_NM.basis.knots",
+        "shape": [
+          15
+        ],
+        "dtype": "torch.float64",
+        "numel": 15,
+        "exact_equal": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "relative_l2": 0.0
+      },
+      {
+        "key": "post_res.0.KAN_NM.spline_weight",
+        "shape": [
+          64,
+          576,
+          11
+        ],
+        "dtype": "torch.float32",
+        "numel": 405504,
+        "exact_equal": false,
+        "max_abs_diff": 0.004538803594186902,
+        "mean_abs_diff": 0.000283765536464471,
+        "relative_l2": 0.12225952998927453
+      },
+      {
+        "key": "res_blocks.0.block.0.KAN_NM.base_linear.bias",
+        "shape": [
+          64
+        ],
+        "dtype": "torch.float32",
+        "numel": 64,
+        "exact_equal": false,
+        "max_abs_diff": 0.001976701882085763,
+        "mean_abs_diff": 0.00037594546660102424,
+        "relative_l2": 0.020719634665510783
+      },
+      {
+        "key": "res_blocks.0.block.0.KAN_NM.base_linear.weight",
+        "shape": [
+          64,
+          576
+        ],
+        "dtype": "torch.float32",
+        "numel": 36864,
+        "exact_equal": false,
+        "max_abs_diff": 0.003084145486354828,
+        "mean_abs_diff": 0.0005850485086227285,
+        "relative_l2": 0.03143013627237298
+      },
+      {
+        "key": "res_blocks.0.block.0.KAN_NM.basis.knots",
+        "shape": [
+          15
+        ],
+        "dtype": "torch.float64",
+        "numel": 15,
+        "exact_equal": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "relative_l2": 0.0
+      },
+      {
+        "key": "res_blocks.0.block.0.KAN_NM.spline_weight",
+        "shape": [
+          64,
+          576,
+          11
+        ],
+        "dtype": "torch.float32",
+        "numel": 405504,
+        "exact_equal": false,
+        "max_abs_diff": 0.0055884181056171656,
+        "mean_abs_diff": 0.00037684349106446976,
+        "relative_l2": 0.1504781902732209
+      },
+      {
+        "key": "res_blocks.0.block.2.weight",
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "numel": 1,
+        "exact_equal": false,
+        "max_abs_diff": 0.0003996938467025757,
+        "mean_abs_diff": 0.0003996938467025757,
+        "relative_l2": 0.0016049119892184952
+      },
+      {
+        "key": "res_blocks.0.block.3.KAN_NM.base_linear.bias",
+        "shape": [
+          64
+        ],
+        "dtype": "torch.float32",
+        "numel": 64,
+        "exact_equal": false,
+        "max_abs_diff": 0.0012609772384166718,
+        "mean_abs_diff": 0.00035611237922239525,
+        "relative_l2": 0.018825328170854812
+      },
+      {
+        "key": "res_blocks.0.block.3.KAN_NM.base_linear.weight",
+        "shape": [
+          64,
+          576
+        ],
+        "dtype": "torch.float32",
+        "numel": 36864,
+        "exact_equal": false,
+        "max_abs_diff": 0.0035740146413445473,
+        "mean_abs_diff": 0.0004827940718419191,
+        "relative_l2": 0.027329842271527904
+      },
+      {
+        "key": "res_blocks.0.block.3.KAN_NM.basis.knots",
+        "shape": [
+          15
+        ],
+        "dtype": "torch.float64",
+        "numel": 15,
+        "exact_equal": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "relative_l2": 0.0
+      },
+      {
+        "key": "res_blocks.0.block.3.KAN_NM.spline_weight",
+        "shape": [
+          64,
+          576,
+          11
+        ],
+        "dtype": "torch.float32",
+        "numel": 405504,
+        "exact_equal": false,
+        "max_abs_diff": 0.005501546227606013,
+        "mean_abs_diff": 0.0003247013540497392,
+        "relative_l2": 0.13977144530906405
+      },
+      {
+        "key": "res_blocks.0.post_act.weight",
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "numel": 1,
+        "exact_equal": false,
+        "max_abs_diff": 0.0011068880558013916,
+        "mean_abs_diff": 0.0011068880558013916,
+        "relative_l2": 0.004376414799425025
+      },
+      {
+        "key": "res_blocks.1.block.0.KAN_NM.base_linear.bias",
+        "shape": [
+          64
+        ],
+        "dtype": "torch.float32",
+        "numel": 64,
+        "exact_equal": false,
+        "max_abs_diff": 0.0016422653570771217,
+        "mean_abs_diff": 0.0004662816203335751,
+        "relative_l2": 0.026054085484360404
+      },
+      {
+        "key": "res_blocks.1.block.0.KAN_NM.base_linear.weight",
+        "shape": [
+          64,
+          576
+        ],
+        "dtype": "torch.float32",
+        "numel": 36864,
+        "exact_equal": false,
+        "max_abs_diff": 0.003922412171959877,
+        "mean_abs_diff": 0.000536652168582156,
+        "relative_l2": 0.029923191592164954
+      },
+      {
+        "key": "res_blocks.1.block.0.KAN_NM.basis.knots",
+        "shape": [
+          15
+        ],
+        "dtype": "torch.float64",
+        "numel": 15,
+        "exact_equal": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "relative_l2": 0.0
+      },
+      {
+        "key": "res_blocks.1.block.0.KAN_NM.spline_weight",
+        "shape": [
+          64,
+          576,
+          11
+        ],
+        "dtype": "torch.float32",
+        "numel": 405504,
+        "exact_equal": false,
+        "max_abs_diff": 0.005257233511656523,
+        "mean_abs_diff": 0.00037422435379315356,
+        "relative_l2": 0.14982925709536338
+      },
+      {
+        "key": "res_blocks.1.block.2.weight",
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "numel": 1,
+        "exact_equal": false,
+        "max_abs_diff": 0.0003018677234649658,
+        "mean_abs_diff": 0.0003018677234649658,
+        "relative_l2": 0.0012137753253820204
+      },
+      {
+        "key": "res_blocks.1.block.3.KAN_NM.base_linear.bias",
+        "shape": [
+          64
+        ],
+        "dtype": "torch.float32",
+        "numel": 64,
+        "exact_equal": false,
+        "max_abs_diff": 0.0013239309191703796,
+        "mean_abs_diff": 0.0003393028673599474,
+        "relative_l2": 0.018280364341969408
+      },
+      {
+        "key": "res_blocks.1.block.3.KAN_NM.base_linear.weight",
+        "shape": [
+          64,
+          576
+        ],
+        "dtype": "torch.float32",
+        "numel": 36864,
+        "exact_equal": false,
+        "max_abs_diff": 0.0044045234099030495,
+        "mean_abs_diff": 0.0005244390040649992,
+        "relative_l2": 0.029868811851418674
+      },
+      {
+        "key": "res_blocks.1.block.3.KAN_NM.basis.knots",
+        "shape": [
+          15
+        ],
+        "dtype": "torch.float64",
+        "numel": 15,
+        "exact_equal": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "relative_l2": 0.0
+      },
+      {
+        "key": "res_blocks.1.block.3.KAN_NM.spline_weight",
+        "shape": [
+          64,
+          576,
+          11
+        ],
+        "dtype": "torch.float32",
+        "numel": 405504,
+        "exact_equal": false,
+        "max_abs_diff": 0.005896183429285884,
+        "mean_abs_diff": 0.0003104253153725013,
+        "relative_l2": 0.14082610692409095
+      },
+      {
+        "key": "res_blocks.1.post_act.weight",
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "numel": 1,
+        "exact_equal": false,
+        "max_abs_diff": 0.000702783465385437,
+        "mean_abs_diff": 0.000702783465385437,
+        "relative_l2": 0.002813710561338926
+      },
+      {
+        "key": "res_blocks.2.block.0.KAN_NM.base_linear.bias",
+        "shape": [
+          64
+        ],
+        "dtype": "torch.float32",
+        "numel": 64,
+        "exact_equal": false,
+        "max_abs_diff": 0.0025204606354236603,
+        "mean_abs_diff": 0.0005721969155274564,
+        "relative_l2": 0.03254368605494343
+      },
+      {
+        "key": "res_blocks.2.block.0.KAN_NM.base_linear.weight",
+        "shape": [
+          64,
+          576
+        ],
+        "dtype": "torch.float32",
+        "numel": 36864,
+        "exact_equal": false,
+        "max_abs_diff": 0.006134511437267065,
+        "mean_abs_diff": 0.0006012908033427843,
+        "relative_l2": 0.03600755361319909
+      },
+      {
+        "key": "res_blocks.2.block.0.KAN_NM.basis.knots",
+        "shape": [
+          15
+        ],
+        "dtype": "torch.float64",
+        "numel": 15,
+        "exact_equal": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "relative_l2": 0.0
+      },
+      {
+        "key": "res_blocks.2.block.0.KAN_NM.spline_weight",
+        "shape": [
+          64,
+          576,
+          11
+        ],
+        "dtype": "torch.float32",
+        "numel": 405504,
+        "exact_equal": false,
+        "max_abs_diff": 0.007104094082023948,
+        "mean_abs_diff": 0.00039567445899155716,
+        "relative_l2": 0.16991145847444689
+      },
+      {
+        "key": "res_blocks.2.block.2.weight",
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "numel": 1,
+        "exact_equal": false,
+        "max_abs_diff": 1.919269561767578e-05,
+        "mean_abs_diff": 1.919269561767578e-05,
+        "relative_l2": 7.755033893050496e-05
+      },
+      {
+        "key": "res_blocks.2.block.3.KAN_NM.base_linear.bias",
+        "shape": [
+          64
+        ],
+        "dtype": "torch.float32",
+        "numel": 64,
+        "exact_equal": false,
+        "max_abs_diff": 0.0018731595482677221,
+        "mean_abs_diff": 0.00033272090695390943,
+        "relative_l2": 0.021464604989500504
+      },
+      {
+        "key": "res_blocks.2.block.3.KAN_NM.base_linear.weight",
+        "shape": [
+          64,
+          576
+        ],
+        "dtype": "torch.float32",
+        "numel": 36864,
+        "exact_equal": false,
+        "max_abs_diff": 0.004385096952319145,
+        "mean_abs_diff": 0.0004575272990282289,
+        "relative_l2": 0.027126783197679683
+      },
+      {
+        "key": "res_blocks.2.block.3.KAN_NM.basis.knots",
+        "shape": [
+          15
+        ],
+        "dtype": "torch.float64",
+        "numel": 15,
+        "exact_equal": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "relative_l2": 0.0
+      },
+      {
+        "key": "res_blocks.2.block.3.KAN_NM.spline_weight",
+        "shape": [
+          64,
+          576,
+          11
+        ],
+        "dtype": "torch.float32",
+        "numel": 405504,
+        "exact_equal": false,
+        "max_abs_diff": 0.0062963045202195644,
+        "mean_abs_diff": 0.00028290616900479126,
+        "relative_l2": 0.13137109845661316
+      },
+      {
+        "key": "res_blocks.2.post_act.weight",
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "numel": 1,
+        "exact_equal": false,
+        "max_abs_diff": 0.0002110302448272705,
+        "mean_abs_diff": 0.0002110302448272705,
+        "relative_l2": 0.0008538743720598703
+      },
+      {
+        "key": "upsample.0.KAN_NM.base_linear.bias",
+        "shape": [
+          256
+        ],
+        "dtype": "torch.float32",
+        "numel": 256,
+        "exact_equal": false,
+        "max_abs_diff": 0.0009306967258453369,
+        "mean_abs_diff": 0.00014485709868949925,
+        "relative_l2": 0.008255306677264844
+      },
+      {
+        "key": "upsample.0.KAN_NM.base_linear.weight",
+        "shape": [
+          256,
+          576
+        ],
+        "dtype": "torch.float32",
+        "numel": 147456,
+        "exact_equal": false,
+        "max_abs_diff": 0.0022917333990335464,
+        "mean_abs_diff": 0.00019944205483994273,
+        "relative_l2": 0.01184040842870654
+      },
+      {
+        "key": "upsample.0.KAN_NM.basis.knots",
+        "shape": [
+          15
+        ],
+        "dtype": "torch.float64",
+        "numel": 15,
+        "exact_equal": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "relative_l2": 0.0
+      },
+      {
+        "key": "upsample.0.KAN_NM.spline_weight",
+        "shape": [
+          256,
+          576,
+          11
+        ],
+        "dtype": "torch.float32",
+        "numel": 1622016,
+        "exact_equal": false,
+        "max_abs_diff": 0.004464638885110617,
+        "mean_abs_diff": 0.00028247341398727425,
+        "relative_l2": 0.11160298052255138
+      },
+      {
+        "key": "upsample.2.weight",
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "numel": 1,
+        "exact_equal": false,
+        "max_abs_diff": 9.834766387939453e-07,
+        "mean_abs_diff": 9.834766387939453e-07,
+        "relative_l2": 3.946796702056676e-06
+      }
+    ],
+    "exactly_equal": false
+  },
+  "updates": {
+    "original": {
+      "initial_l2": 20.989603569272155,
+      "update_l2": 1.9700434282536388,
+      "relative_update_l2": 0.09385805795482934
+    },
+    "optimized": {
+      "initial_l2": 20.989603569272155,
+      "update_l2": 1.9867012690328332,
+      "relative_update_l2": 0.09465168136578221
+    }
+  },
+  "initial_summary": {
+    "tensor_count": 48,
+    "element_count": 5240225,
+    "exact_equal_count": 48,
+    "different_count": 0,
+    "max_abs_diff": 0.0,
+    "max_relative_l2": 0.0,
+    "exactly_equal": true
+  },
+  "final_summary": {
+    "tensor_count": 48,
+    "element_count": 5240225,
+    "exact_equal_count": 10,
+    "different_count": 38,
+    "max_abs_diff": 0.007104094082023948,
+    "max_relative_l2": 0.2158854929409147,
+    "exactly_equal": false
+  }
+}
