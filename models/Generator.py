@@ -26,7 +26,8 @@ class Generator(nn.Module):
                  external_spline_degree: int = 3, grid_size: int = 8,
                  projector_type: str = 'spline', chunk_pixels: int = 8192,
                  projector_chunk_size: int = 256, checkpoint_final: bool = False,
-                 basis_backend: str = 'original'):
+                 basis_backend: str = 'original',
+                 checkpoint_chunks: bool = False,):
         super().__init__()
         if scale_factor not in (2, 4, 8):
             raise ValueError('scale_factor debe ser 2, 4 u 8')
@@ -55,11 +56,18 @@ class Generator(nn.Module):
 
         def conv(cin, cout, kernel, padding, degree):
             return nn.KAN_Conv2d(
-                cin, cout, kernel_size=kernel, padding=padding,
-                grid_size=grid_size, spline_degree=degree,
-                projector_type=projector_type, chunk_pixels=chunk_pixels,
+                cin,
+                cout,
+                kernel_size=kernel,
+                padding=padding,
+                grid_size=grid_size,
+                spline_degree=degree,
+                projector_type=projector_type,
+                chunk_pixels=chunk_pixels,
                 projector_chunk_size=projector_chunk_size,
-                basis_backend=basis_backend)
+                basis_backend=basis_backend,
+                checkpoint_chunks=checkpoint_chunks,
+            )
 
         def norm_layer(kind, c):
             if kind == 'bn':
@@ -72,11 +80,18 @@ class Generator(nn.Module):
 
         self.initial = nn.Sequential(conv(3, 64, 9, 4, external_spline_degree), nn.PReLU())
         self.res_blocks = nn.Sequential(*[
-            ResidualBlock(64, norm=norm, post_activation=post_activation,
-                          spline_degree=d, grid_size=grid_size,
-                          projector_type=projector_type, chunk_pixels=chunk_pixels,
-                          projector_chunk_size=projector_chunk_size,
-                basis_backend=basis_backend)
+            ResidualBlock(
+                64,
+                norm=norm,
+                post_activation=post_activation,
+                spline_degree=d,
+                grid_size=grid_size,
+                projector_type=projector_type,
+                chunk_pixels=chunk_pixels,
+                projector_chunk_size=projector_chunk_size,
+                basis_backend=basis_backend,
+                checkpoint_chunks=checkpoint_chunks,
+            )
             for d in profile
         ])
         self.post_res = nn.Sequential(conv(64, 64, 3, 1, external_spline_degree),

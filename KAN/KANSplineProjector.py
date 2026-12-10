@@ -18,7 +18,7 @@ from torch import nn
 from KAN.BSplineBasis import BSplineBasis
 from KAN.BSplineBasisOptimized import BSplineBasisOptimized
 from torch.profiler import record_function
-
+from torch.utils.checkpoint import checkpoint
 
 class KANSplineProjector(nn.Module):
     """Proyecta (B,I) -> (B,O) o (B,I,L) -> (B,O,L).
@@ -38,6 +38,7 @@ class KANSplineProjector(nn.Module):
                  grid_size: int = 8, spline_degree: int = 3,
                  grid_range: tuple[float, float] = (-1.0, 1.0),
                  bias: bool = True, chunk_size: int = 1024,
+                 checkpoint_chunks: bool = False,
                  basis_backend: str = "original"):
         super().__init__()
         if in_features < 1 or out_features < 1 or chunk_size < 1:
@@ -60,6 +61,7 @@ class KANSplineProjector(nn.Module):
             torch.empty(out_features, in_features, self.basis.n_basis)
         )
         self.reset_parameters()
+        self.checkpoint_chunks = bool(checkpoint_chunks)
 
     def reset_parameters(self):
         self.base_linear.reset_parameters()
@@ -68,40 +70,46 @@ class KANSplineProjector(nn.Module):
         nn.init.normal_(self.spline_weight, mean=0.0,
                         std=0.1 / math.sqrt(self.in_features))
 
+    def _project_block(self, block: torch.Tensor) -> torch.Tensor:
+        """Evalúa un fragmento del proyector CKAN."""
+
+        bases = self.basis(block)
+
+        with record_function("SPLINE_PROJECTION"):
+            with torch.autocast(
+                    device_type=block.device.type,
+                    enabled=False,
+            ):
+                spline = torch.einsum(
+                    "min,oin->mo",
+                    bases,
+                    self.spline_weight.to(dtype=bases.dtype),
+                )
+
+        with record_function("BASE_PROJECTION"):
+            base = self.base_linear(
+                self.base_activation(block)
+            )
+
+        return base + spline
+
     def _forward_matrix(self, x: torch.Tensor) -> torch.Tensor:
-        """x: (M,I). Acumula la salida por fragmentos."""
+        """Proyecta la matriz por fragmentos."""
 
         outputs = []
 
         for block in x.split(self.chunk_size, dim=0):
-            # -------------------------------------------------
-            # Evaluación de bases B-spline
-            # -------------------------------------------------
-            bases = self.basis(block)
 
-            # -------------------------------------------------
-            # Proyección funcional CKAN
-            # -------------------------------------------------
-            with record_function("SPLINE_PROJECTION"):
-                with torch.autocast(
-                        device_type=block.device.type,
-                        enabled=False
-                ):
-                    spline = torch.einsum(
-                        'min,oin->mo',
-                        bases,
-                        self.spline_weight.to(dtype=bases.dtype)
-                    )
-
-            # -------------------------------------------------
-            # Proyección lineal convencional
-            # -------------------------------------------------
-            with record_function("BASE_PROJECTION"):
-                base = self.base_linear(
-                    self.base_activation(block)
+            if self.checkpoint_chunks and torch.is_grad_enabled():
+                projected = checkpoint(
+                    self._project_block,
+                    block,
+                    use_reentrant=False,
                 )
+            else:
+                projected = self._project_block(block)
 
-            outputs.append(base + spline)
+            outputs.append(projected)
 
         return torch.cat(outputs, dim=0)
 

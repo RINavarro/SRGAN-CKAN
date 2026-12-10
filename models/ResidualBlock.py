@@ -10,10 +10,19 @@ class ResidualBlock(nn.Module):
     C_out * (C_in * kH * kW) * (G + d_l) coeficientes.
     """
 
-    def __init__(self, channels, norm: str = 'in', post_activation: bool = True,
-                 spline_degree: int = 3, grid_size: int = 8,
-                 projector_type: str = 'spline', chunk_pixels: int = 8192,
-                 projector_chunk_size: int = 256, basis_backend: str = 'original'):
+    def __init__(
+            self,
+            channels,
+            norm: str = 'in',
+            post_activation: bool = True,
+            spline_degree: int = 3,
+            grid_size: int = 8,
+            projector_type: str = 'spline',
+            chunk_pixels: int = 8192,
+            projector_chunk_size: int = 256,
+            basis_backend: str = 'original',
+            checkpoint_chunks: bool = False,
+    ):
         super().__init__()
         if isinstance(spline_degree, bool) or not isinstance(spline_degree, int) or spline_degree < 1:
             raise ValueError('spline_degree debe ser un entero positivo')
@@ -32,11 +41,18 @@ class ResidualBlock(nn.Module):
 
         def conv():
             return nn.KAN_Conv2d(
-                channels, channels, kernel_size=3, padding=1,
-                spline_degree=spline_degree, grid_size=grid_size,
-                projector_type=projector_type, chunk_pixels=chunk_pixels,
+                channels,
+                channels,
+                kernel_size=3,
+                padding=1,
+                spline_degree=spline_degree,
+                grid_size=grid_size,
+                projector_type=projector_type,
+                chunk_pixels=chunk_pixels,
                 projector_chunk_size=projector_chunk_size,
-                basis_backend=basis_backend)
+                basis_backend=basis_backend,
+                checkpoint_chunks=checkpoint_chunks,
+            )
 
         self.block = nn.Sequential(conv(), norm_layer(norm, channels), nn.PReLU(),
                                    conv(), norm_layer(norm, channels))
