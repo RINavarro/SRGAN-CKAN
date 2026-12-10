@@ -1,0 +1,74 @@
+experiment:
+  name: cnn
+  seed: 42
+model:
+  scale: 4
+  channels: 64
+  residual_blocks: 16
+  normalization: none
+  operators:
+  - cnn
+  - cnn
+  - cnn
+  - cnn
+  - cnn
+  - cnn
+  - cnn
+  - cnn
+  - cnn
+  - cnn
+  - cnn
+  - cnn
+  - cnn
+  - cnn
+  - cnn
+  - cnn
+  degrees:
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  external: cnn
+  grid_size: 8
+  grid_range:
+  - -1.0
+  - 1.0
+  basis_backend: optimized
+  projector_chunk_size: 64
+  chunk_pixels: 8192
+  checkpoint_chunks: true
+  checkpoint_final: true
+  residual_checkpointing: true
+data:
+  root: dataset
+  hr_size: 192
+  antialias: true
+  train_limit: 0
+  validation_limit: 0
+training:
+  batch_size: 1
+  precision: bf16
+  pretrain_epochs: 20
+  adversarial_epochs: 20
+  pretrain_lr: 0.0001
+  generator_lr: 1.0e-05
+  discriminator_lr: 0.0001
+  pixel_weight: 0.01
+  content_weight: 1.0
+  adversarial_weight: 5.0e-05
+evaluation:
+  lpips: true
+  ms_ssim: true
+output_root: benchmark_results

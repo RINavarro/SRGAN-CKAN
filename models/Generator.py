@@ -8,6 +8,7 @@ from torch.utils.checkpoint import checkpoint
 from torch.utils.checkpoint import checkpoint_sequential
 
 from models.ResidualBlock import ResidualBlock
+from models.operators import make_operator
 
 
 class Generator(nn.Module):
@@ -27,7 +28,8 @@ class Generator(nn.Module):
                  projector_type: str = 'spline', chunk_pixels: int = 8192,
                  projector_chunk_size: int = 256, checkpoint_final: bool = False,
                  basis_backend: str = 'original',
-                 checkpoint_chunks: bool = False,):
+                 checkpoint_chunks: bool = False, *, channels=64, residual_operators=None,
+                 external_operators=None, grid_range=(-1., 1.), residual_checkpointing=True):
         super().__init__()
         if scale_factor not in (2, 4, 8):
             raise ValueError('scale_factor debe ser 2, 4 u 8')
@@ -54,15 +56,21 @@ class Generator(nn.Module):
         self.basis_backend = basis_backend
         self.checkpoint_final = bool(checkpoint_final)
 
-        def conv(cin, cout, kernel, padding, degree):
-            return nn.KAN_Conv2d(
+        kinds = residual_operators if residual_operators is not None else [projector_type]*num_residual_blocks
+        if len(kinds) != num_residual_blocks:
+            raise ValueError("Invalid residual operator count")
+        external = external_operators or {}
+        self.residual_checkpointing = residual_checkpointing
+
+        def conv(cin, cout, kernel, padding, degree, location):
+            return make_operator(external.get(location, projector_type),
                 cin,
                 cout,
                 kernel_size=kernel,
                 padding=padding,
                 grid_size=grid_size,
                 spline_degree=degree,
-                projector_type=projector_type,
+                grid_range=grid_range,
                 chunk_pixels=chunk_pixels,
                 projector_chunk_size=projector_chunk_size,
                 basis_backend=basis_backend,
@@ -78,30 +86,31 @@ class Generator(nn.Module):
                 return nn.Identity()
             raise ValueError(f'norm inválido: {kind}')
 
-        self.initial = nn.Sequential(conv(3, 64, 9, 4, external_spline_degree), nn.PReLU())
+        self.initial = nn.Sequential(conv(3, channels, 9, 4, external_spline_degree, "initial"), nn.PReLU())
         self.res_blocks = nn.Sequential(*[
             ResidualBlock(
-                64,
+                channels,
                 norm=norm,
                 post_activation=post_activation,
                 spline_degree=d,
                 grid_size=grid_size,
-                projector_type=projector_type,
+                projector_type=kind,
+                grid_range=grid_range,
                 chunk_pixels=chunk_pixels,
                 projector_chunk_size=projector_chunk_size,
                 basis_backend=basis_backend,
                 checkpoint_chunks=checkpoint_chunks,
             )
-            for d in profile
+            for d, kind in zip(profile, kinds)
         ])
-        self.post_res = nn.Sequential(conv(64, 64, 3, 1, external_spline_degree),
-                                      norm_layer(norm, 64))
+        self.post_res = nn.Sequential(conv(channels, channels, 3, 1, external_spline_degree, "post_residual"),
+                                      norm_layer(norm, channels))
         up_layers = []
         for _ in range(int(math.log2(scale_factor))):
-            up_layers += [conv(64, 256, 3, 1, external_spline_degree),
+            up_layers += [conv(channels, channels*4, 3, 1, external_spline_degree, "upsampling"),
                           nn.PixelShuffle(2), nn.PReLU()]
         self.upsample = nn.Sequential(*up_layers)
-        self.final = nn.Sequential(conv(64, 3, 9, 4, external_spline_degree), nn.Tanh())
+        self.final = nn.Sequential(conv(channels, 3, 9, 4, external_spline_degree, "final"), nn.Tanh())
         self._initialize_weights()
 
     def _initialize_weights(self):
@@ -124,8 +133,11 @@ class Generator(nn.Module):
     def forward(self, x):
         initial = self.initial(x)
         segments = max(1, min(4, len(self.res_blocks)))
-        x = checkpoint_sequential(self.res_blocks, segments=segments,
-                                  input=initial, use_reentrant=False)
+        if self.residual_checkpointing and self.training and torch.is_grad_enabled():
+            x = checkpoint_sequential(self.res_blocks, segments=segments,
+                                      input=initial, use_reentrant=False)
+        else:
+            x = self.res_blocks(initial)
         x = self.post_res(x) + initial
         x = self.upsample(x)
         if self.checkpoint_final and self.training and torch.is_grad_enabled():

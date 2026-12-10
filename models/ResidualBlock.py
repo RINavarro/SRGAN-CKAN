@@ -1,5 +1,6 @@
 """Bloque residual SR con grado B-spline configurable por bloque."""
 from torch import nn
+from models.operators import make_operator
 
 
 class ResidualBlock(nn.Module):
@@ -22,6 +23,7 @@ class ResidualBlock(nn.Module):
             projector_chunk_size: int = 256,
             basis_backend: str = 'original',
             checkpoint_chunks: bool = False,
+            grid_range=(-1., 1.),
     ):
         super().__init__()
         if isinstance(spline_degree, bool) or not isinstance(spline_degree, int) or spline_degree < 1:
@@ -40,14 +42,14 @@ class ResidualBlock(nn.Module):
             raise ValueError(f'norm inválido: {kind}')
 
         def conv():
-            return nn.KAN_Conv2d(
+            return make_operator(projector_type,
                 channels,
                 channels,
                 kernel_size=3,
                 padding=1,
                 spline_degree=spline_degree,
                 grid_size=grid_size,
-                projector_type=projector_type,
+                grid_range=grid_range,
                 chunk_pixels=chunk_pixels,
                 projector_chunk_size=projector_chunk_size,
                 basis_backend=basis_backend,

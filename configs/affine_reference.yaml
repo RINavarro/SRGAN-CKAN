@@ -1,0 +1,38 @@
+experiment:
+  name: affine_reference
+model:
+  operators:
+  - cnn
+  - cnn
+  - cnn
+  - linear
+  - cnn
+  - cnn
+  - cnn
+  - linear
+  - cnn
+  - cnn
+  - cnn
+  - linear
+  - cnn
+  - cnn
+  - cnn
+  - linear
+  degrees:
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  external: cnn

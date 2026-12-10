@@ -1,4 +1,5 @@
 from torch import nn
+from KAN.KAN_Conv2d import KAN_Conv2d
 
 
 class Discriminator(nn.Module):
@@ -10,9 +11,12 @@ class Discriminator(nn.Module):
     - Downsample con conv 3x3 stride=2 como en SRGAN original
     """
 
-    def __init__(self, input_shape=(3, 256, 256), norm: str = "in"):
+    def __init__(self, input_shape=(3, 256, 256), norm: str = "in", *, operator="legacy"):
         super().__init__()
         channels, _, _ = input_shape
+        if operator not in ("legacy", "cnn"):
+            raise ValueError("Invalid discriminator operator")
+        conv = nn.Conv2d if operator == "cnn" else KAN_Conv2d
 
         def _norm(kind: str, c: int):
             if kind == "bn":
@@ -28,12 +32,12 @@ class Discriminator(nn.Module):
         def disc_block(in_f, out_f, first_block=False):
             layers = []
             # conv 3x3, stride=1
-            layers.append(nn.KAN_Conv2d(in_f, out_f, kernel_size=3, stride=1, padding=1))
+            layers.append(conv(in_f, out_f, kernel_size=3, stride=1, padding=1))
             if not first_block and norm != "none":
                 layers.append(_norm(norm, out_f))
             layers.append(nn.LeakyReLU(0.2, inplace=True))
             # conv 3x3, stride=2 (downsample)
-            layers.append(nn.KAN_Conv2d(out_f, out_f, kernel_size=3, stride=2, padding=1))
+            layers.append(conv(out_f, out_f, kernel_size=3, stride=2, padding=1))
             if norm != "none":
                 layers.append(_norm(norm, out_f))
             layers.append(nn.LeakyReLU(0.2, inplace=True))

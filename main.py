@@ -1,3 +1,10 @@
+import sys
+
+if __name__ == "__main__" and "--config" in sys.argv:
+    from training.engine import main as research_main
+    research_main()
+    raise SystemExit(0)
+
 import gc
 import os
 

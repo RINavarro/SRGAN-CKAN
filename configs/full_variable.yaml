@@ -1,0 +1,38 @@
+experiment:
+  name: full_variable
+model:
+  operators:
+  - spline
+  - spline
+  - spline
+  - spline
+  - spline
+  - spline
+  - spline
+  - spline
+  - spline
+  - spline
+  - spline
+  - spline
+  - spline
+  - spline
+  - spline
+  - spline
+  degrees:
+  - 1
+  - 2
+  - 4
+  - 5
+  - 1
+  - 2
+  - 4
+  - 5
+  - 1
+  - 2
+  - 4
+  - 5
+  - 1
+  - 2
+  - 4
+  - 5
+  external: spline

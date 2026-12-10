@@ -1,0 +1,21 @@
+experiment:
+  name: smoke
+model:
+  channels: 8
+  residual_blocks: 2
+  operators:
+  - cnn
+  - spline
+  degrees:
+  - 3
+  - 3
+data:
+  hr_size: 32
+  train_limit: 2
+  validation_limit: 2
+training:
+  pretrain_epochs: 1
+  adversarial_epochs: 1
+evaluation:
+  ms_ssim: false
+  lpips: false

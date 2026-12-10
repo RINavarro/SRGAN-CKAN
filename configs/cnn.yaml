@@ -1,0 +1,38 @@
+experiment:
+  name: cnn
+model:
+  operators:
+  - cnn
+  - cnn
+  - cnn
+  - cnn
+  - cnn
+  - cnn
+  - cnn
+  - cnn
+  - cnn
+  - cnn
+  - cnn
+  - cnn
+  - cnn
+  - cnn
+  - cnn
+  - cnn
+  degrees:
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  external: cnn

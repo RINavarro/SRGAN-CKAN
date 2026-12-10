@@ -1,0 +1,38 @@
+experiment:
+  name: hybrid_uniform
+model:
+  operators:
+  - cnn
+  - cnn
+  - cnn
+  - spline
+  - cnn
+  - cnn
+  - cnn
+  - spline
+  - cnn
+  - cnn
+  - cnn
+  - spline
+  - cnn
+  - cnn
+  - cnn
+  - spline
+  degrees:
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  external: cnn

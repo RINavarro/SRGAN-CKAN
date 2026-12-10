@@ -1,0 +1,38 @@
+experiment:
+  name: full_uniform
+model:
+  operators:
+  - spline
+  - spline
+  - spline
+  - spline
+  - spline
+  - spline
+  - spline
+  - spline
+  - spline
+  - spline
+  - spline
+  - spline
+  - spline
+  - spline
+  - spline
+  - spline
+  degrees:
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  external: spline
