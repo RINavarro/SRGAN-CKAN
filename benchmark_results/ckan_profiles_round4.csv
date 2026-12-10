@@ -1,4 +1,0 @@
-profile,blocks,projector_type,device,height,width,batch,scale_factor,external_degree,grid_size,steps,backward,status,error,params,trainable_params,parameter_bytes,buffer_bytes,output_shape,latency_mean_ms,latency_min_ms,latency_max_ms,peak_allocated_bytes,peak_reserved_bytes
-"3,3,3",3,spline,cuda,8,8,1,2,3,8,50,True,ok,,5240075,5240075,20960300,1200,1x3x16x16,72.0218630200543,69.8242010003014,76.69076500314986,664677376,692060160
-"4,3,2",3,spline,cuda,8,8,1,2,3,8,50,True,ok,,5240075,5240075,20960300,1200,1x3x16x16,75.51393096007814,70.66268299968215,135.6236749998061,650914816,677380096
-"2,3,4",3,spline,cuda,8,8,1,2,3,8,50,True,ok,,5240075,5240075,20960300,1200,1x3x16x16,69.90208174007421,67.5190139991173,72.72064899734687,678964224,706740224
