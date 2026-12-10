@@ -9,7 +9,7 @@ from torch.utils.data import DataLoader, RandomSampler
 from KAN.KAN_Conv2d import KAN_Conv2d  # noqa: F401
 
 from checkpoints.checkpoint import load_checkpoint, save_checkpoint
-from dataset.SRGANDataset import SRGANDataset
+from data_pipeline.dataset import SRGANDataset
 from copy import deepcopy
 from metrics.eval_epoch_metrics import eval_epoch_metrics
 from models.Discriminator import Discriminator
