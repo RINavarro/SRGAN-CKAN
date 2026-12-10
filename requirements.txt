@@ -1,10 +1,23 @@
+# Deep learning
 torch>=2.0
 torchvision
+
+# Numerical computing
 numpy
+
+# Image processing
+Pillow
+
+# Configuration
+PyYAML
+
+# Evaluation metrics
+lpips
+pytorch-msssim
+
+# Visualization and progress
 matplotlib
 tqdm
 
+# Experiment tracking
 mlflow>=3.16,<4
-lpips
-pytorch-msssim
-Pillow
