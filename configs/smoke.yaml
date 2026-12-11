@@ -19,3 +19,6 @@ training:
 evaluation:
   ms_ssim: false
   lpips: false
+
+tracking:
+  enabled: false

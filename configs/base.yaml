@@ -71,4 +71,9 @@ training:
 evaluation:
   lpips: true
   ms_ssim: true
+  sample_every: 10
+tracking:
+  enabled: true
+  uri: sqlite:///mlflow.db
+  experiment: SRGAN-CKAN
 output_root: benchmark_results

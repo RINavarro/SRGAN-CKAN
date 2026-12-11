@@ -57,3 +57,6 @@ benchmark_results/**/*.jpeg
 benchmark_results/**/*.webp
 benchmark_results/**/trace.json
 benchmark_results/**/checkpoints/
+
+# Generated research runs
+benchmark_results/*/
