@@ -1,0 +1,50 @@
+experiment:
+  name: pilot_hybrid_uniform
+model:
+  operators:
+  - cnn
+  - cnn
+  - cnn
+  - spline
+  - cnn
+  - cnn
+  - cnn
+  - spline
+  - cnn
+  - cnn
+  - cnn
+  - spline
+  - cnn
+  - cnn
+  - cnn
+  - spline
+  degrees:
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  external: cnn
+data:
+  train_limit: 32
+  validation_limit: 10
+training:
+  pretrain_epochs: 1
+  adversarial_epochs: 1
+evaluation:
+  lpips: true
+  ms_ssim: true
+  sample_every: 1
+tracking:
+  enabled: true

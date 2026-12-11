@@ -1,0 +1,50 @@
+experiment:
+  name: pilot_cnn
+model:
+  operators:
+  - cnn
+  - cnn
+  - cnn
+  - cnn
+  - cnn
+  - cnn
+  - cnn
+  - cnn
+  - cnn
+  - cnn
+  - cnn
+  - cnn
+  - cnn
+  - cnn
+  - cnn
+  - cnn
+  degrees:
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  external: cnn
+data:
+  train_limit: 32
+  validation_limit: 10
+training:
+  pretrain_epochs: 1
+  adversarial_epochs: 1
+evaluation:
+  lpips: true
+  ms_ssim: true
+  sample_every: 1
+tracking:
+  enabled: true
