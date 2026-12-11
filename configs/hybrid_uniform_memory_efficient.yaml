@@ -1,0 +1,42 @@
+experiment:
+  name: hybrid_uniform_memory_efficient
+model:
+  operators:
+  - cnn
+  - cnn
+  - cnn
+  - spline
+  - cnn
+  - cnn
+  - cnn
+  - spline
+  - cnn
+  - cnn
+  - cnn
+  - spline
+  - cnn
+  - cnn
+  - cnn
+  - spline
+  degrees:
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  external: cnn
+  projector_chunk_size: 64
+  checkpoint_chunks: true
+  checkpoint_final: true
+  residual_checkpointing: true

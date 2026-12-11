@@ -36,3 +36,7 @@ model:
   - 3
   - 3
   external: cnn
+  projector_chunk_size: 64
+  checkpoint_chunks: false
+  checkpoint_final: false
+  residual_checkpointing: false
