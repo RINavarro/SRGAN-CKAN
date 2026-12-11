@@ -1,4 +1,5 @@
 """Bloque residual SR con grado B-spline configurable por bloque."""
+import math
 from torch import nn
 from models.operators import make_operator
 
@@ -24,10 +25,14 @@ class ResidualBlock(nn.Module):
             basis_backend: str = 'original',
             checkpoint_chunks: bool = False,
             grid_range=(-1., 1.),
+            residual_scale: float = 1.0,
     ):
         super().__init__()
         if isinstance(spline_degree, bool) or not isinstance(spline_degree, int) or spline_degree < 1:
             raise ValueError('spline_degree debe ser un entero positivo')
+        if type(residual_scale) not in (int, float) or not math.isfinite(residual_scale) or not 0 < residual_scale <= 1:
+            raise ValueError("residual_scale must be in (0, 1]")
+        self.residual_scale = float(residual_scale)
         self.spline_degree = spline_degree
         self.projector_type = projector_type
         self.basis_backend = basis_backend
@@ -79,4 +84,4 @@ class ResidualBlock(nn.Module):
             # No tocar nn.Linear interno de KANSplineProjector.
 
     def forward(self, x):
-        return self.post_act(x + self.block(x))
+        return self.post_act(x + self.residual_scale * self.block(x))

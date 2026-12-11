@@ -29,7 +29,8 @@ class Generator(nn.Module):
                  projector_chunk_size: int = 256, checkpoint_final: bool = False,
                  basis_backend: str = 'original',
                  checkpoint_chunks: bool = False, *, channels=64, residual_operators=None,
-                 external_operators=None, grid_range=(-1., 1.), residual_checkpointing=True):
+                 external_operators=None, grid_range=(-1., 1.), residual_checkpointing=True,
+                 residual_scale: float = 1.0):
         super().__init__()
         if scale_factor not in (2, 4, 8):
             raise ValueError('scale_factor debe ser 2, 4 u 8')
@@ -100,6 +101,7 @@ class Generator(nn.Module):
                 projector_chunk_size=projector_chunk_size,
                 basis_backend=basis_backend,
                 checkpoint_chunks=checkpoint_chunks,
+                residual_scale=residual_scale,
             )
             for d, kind in zip(profile, kinds)
         ])

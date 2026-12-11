@@ -6,6 +6,7 @@ model:
   channels: 64
   residual_blocks: 16
   normalization: none
+  residual_scale: 0.1
   operators:
   - cnn
   - cnn

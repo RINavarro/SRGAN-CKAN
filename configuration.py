@@ -1,4 +1,5 @@
 """Strict configuration for the research entry point."""
+import math
 from pathlib import Path
 import yaml
 
@@ -18,6 +19,9 @@ def load_config(path):
                     a[k] = v
         merge(cfg, override)
     m = cfg['model']
+    scale = m['residual_scale']
+    if type(scale) not in (int, float) or not math.isfinite(scale) or not 0 < scale <= 1:
+        raise ValueError('residual_scale must be in (0, 1]')
     n = m['residual_blocks']
     if len(m['operators']) != n or len(m['degrees']) != n:
         raise ValueError('One operator and degree per residual block required')
@@ -46,4 +50,5 @@ def build_generator(cfg):
         grid_size=m['grid_size'], grid_range=tuple(m['grid_range']),
         basis_backend=m['basis_backend'], projector_chunk_size=m['projector_chunk_size'],
         chunk_pixels=m['chunk_pixels'], checkpoint_chunks=m['checkpoint_chunks'],
-        checkpoint_final=m['checkpoint_final'], residual_checkpointing=m['residual_checkpointing'])
+        checkpoint_final=m['checkpoint_final'], residual_checkpointing=m['residual_checkpointing'],
+        residual_scale=m.get('residual_scale', 1.0))
